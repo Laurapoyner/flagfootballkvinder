@@ -225,3 +225,37 @@
  if(choice==='ja')start()
  else if(choice!=='nej')box.hidden=false
 })()
+
+;(() => {
+ const camp=document.querySelector('#camp')
+ const end=Date.parse('2027-01-16T15:30:00+01:00')
+ const consent=document.querySelector('#valg')
+ const key='talent-id-2027-lukket'
+ let ready=false, closed=false
+ try {closed=sessionStorage.getItem(key)==='1'} catch {}
+ if(closed || Date.now()>=end)return
+ function refresh(){
+   camp.hidden=closed || !ready || !consent.hidden || Date.now()>=end ||
+     document.querySelector('header').classList.contains('expanded') ||
+     document.querySelector('#player').open || document.querySelector('#privatliv').open
+ }
+ function closeCamp(){
+   closed=true
+   try {sessionStorage.setItem(key,'1')}catch{}
+   refresh()
+ }
+ camp.querySelector('button').addEventListener('click',closeCamp)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!camp.hidden)closeCamp()})
+ const observer=new MutationObserver(refresh)
+ for(const el of [consent,document.querySelector('header'),document.querySelector('#player'),document.querySelector('#privatliv')])
+   observer.observe(el,{attributes:true,attributeFilter:['class','hidden','open']})
+ window.addEventListener('pageshow',refresh)
+ document.addEventListener('visibilitychange',refresh)
+ setTimeout(()=>{ready=true;refresh()},3500)
+ function expire(){
+   const left=end-Date.now()
+   if(left>0)setTimeout(expire,Math.min(left,86400000))
+   else refresh()
+ }
+ expire()
+})()

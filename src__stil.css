@@ -585,3 +585,18 @@ h1{word-spacing:.07em}
 #valg div{display:flex;gap:.5rem}
 #valg .btn{flex:1;padding:.55rem;min-height:2.8rem}
 #cookies{font:inherit;text-decoration:underline}
+
+.ask-us{padding-top:1.75rem}
+.ask-us strong{font-size:1.25rem;letter-spacing:-.04em}
+.ask-us p{max-width:45ch;margin:.5rem 0 .85rem}
+#camp{position:fixed;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:75;display:grid;grid-template-columns:32% 1fr;align-items:center;gap:1rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(28rem,calc(100% - 2rem));padding:1rem;box-shadow:0 10px 40px #29264238;max-height:80dvh;overflow:auto}
+#camp button{position:absolute;top:0;right:0;width:44px;height:44px;font:400 1.65rem/1 Inter;color:var(--ink)}
+#camp strong{display:block;font:400 1.48rem/1.2 Anton,sans-serif;text-transform:uppercase;padding-right:24px}
+#camp p{font-size:.875rem;line-height:1.4;margin:.52rem 0}
+#camp img{display:block;width:100%;height:auto;border-radius:5px}
+#camp .btn{width:100%;padding:.68rem .25rem;font-size:.88rem}
+@media(max-width:440px){
+ #camp{width:calc(100% - 1rem);right:.5rem;padding:.75rem;gap:.7rem;grid-template-columns:29% 1fr}
+ #camp strong{font-size:1.23rem}
+ #camp p{font-size:.82rem}
+}
