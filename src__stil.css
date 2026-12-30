@@ -483,8 +483,8 @@ h1{word-spacing:.07em}
  [data-look=lavendel] .lavendel{animation:hop .73s cubic-bezier(.19,.84,.3,1) both}
  @keyframes hop{0%{translate:-3% 6%}72%{translate:.25% -.6%}100%{translate:0 0}}
 }
-[data-look=lavendel] .lavendel{clip-path:url(#spiller);aspect-ratio:800/636;transform:translateX(-50%);left:62%;top:23%;height:88%;filter:none}
-[data-look=lavendel] .lavendel img{width:100%;height:100%;clip-path:none}
+[data-look=lavendel] .lavendel{clip-path:none;aspect-ratio:800/636;transform:translateX(-50%);left:62%;top:23%;height:88%;filter:none}
+[data-look=lavendel] .lavendel img{position:absolute;width:106%;max-width:none;height:auto;left:-3%;top:-12.5%;clip-path:none}
 @media(min-width:721px) and (max-width:1120px){
  [data-look=lavendel] .lavendel{height:auto;width:59vw;left:63%;top:auto;bottom:-1%}
  [data-look=lavendel] .teaser{bottom:1.3rem;right:2vw}
