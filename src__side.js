@@ -230,32 +230,54 @@
  const camp=document.querySelector('#camp')
  const end=Date.parse('2027-01-16T15:30:00+01:00')
  const consent=document.querySelector('#valg')
- const key='talent-id-2027-lukket'
- let ready=false, closed=false
- try {closed=sessionStorage.getItem(key)==='1'} catch {}
- if(closed || Date.now()>=end)return
+ const startOK=Date.parse('2027-01-17T00:00:00+01:00')
+ const support=document.querySelector('#ok')
+ const close=camp.querySelector('button')
+ let ready=false, closed=false, key='', showingOK=false, inSection=false
+ function dismiss(){
+   closed=true
+   try {sessionStorage.setItem(key,'1')}catch{}
+   camp.hidden=true
+ }
  function refresh(){
-   camp.hidden=closed || !ready || !consent.hidden || Date.now()>=end ||
+   const now=Date.now()
+   const isOK=now>=startOK
+   if(now>=end && !isOK){camp.hidden=true;return}
+   const nextKey=isOK?'ok-stoette-lukket':'talent-id-2027-lukket'
+   if(nextKey!==key){
+     key=nextKey
+     closed=false
+     try {closed=sessionStorage.getItem(key)==='1'}catch{}
+   }
+   if(isOK && !showingOK){
+     showingOK=true
+     close.setAttribute('aria-label','Luk besked om støtte med OK')
+     const logo=document.createElement('img')
+     logo.src='img/ok.svg'
+     logo.alt=''
+     camp.querySelector('.poster').replaceWith(logo)
+     camp.querySelector('div').innerHTML='<strong id="camp-title">Støt os med OK</strong><p>Støt kvindelandsholdet, når du tanker, lader bilen eller bruger strøm derhjemme. Det koster dig ikke ekstra.</p><a class="btn small" href="#ok">Se, hvordan du støtter</a>'
+     camp.querySelector('a').addEventListener('click',dismiss)
+   }
+   camp.hidden=closed || !ready || !consent.hidden || (isOK && inSection) ||
      document.querySelector('header').classList.contains('expanded') ||
      document.querySelector('#player').open || document.querySelector('#privatliv').open
  }
- function closeCamp(){
-   closed=true
-   try {sessionStorage.setItem(key,'1')}catch{}
-   refresh()
- }
- camp.querySelector('button').addEventListener('click',closeCamp)
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!camp.hidden)closeCamp()})
+ close.addEventListener('click',dismiss)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!camp.hidden)dismiss()})
  const observer=new MutationObserver(refresh)
  for(const el of [consent,document.querySelector('header'),document.querySelector('#player'),document.querySelector('#privatliv')])
    observer.observe(el,{attributes:true,attributeFilter:['class','hidden','open']})
+ if(support && 'IntersectionObserver' in window){
+   new IntersectionObserver(([entry])=>{inSection=entry.isIntersecting;refresh()}).observe(support)
+ }
  window.addEventListener('pageshow',refresh)
  document.addEventListener('visibilitychange',refresh)
  setTimeout(()=>{ready=true;refresh()},3500)
- function expire(){
-   const left=end-Date.now()
-   if(left>0)setTimeout(expire,Math.min(left,86400000))
-   else refresh()
+ function schedule(){
+   refresh()
+   const now=Date.now()
+   if(now<startOK)setTimeout(schedule,Math.min((now<end?end:startOK)-now,86400000))
  }
- expire()
+ schedule()
 })()
